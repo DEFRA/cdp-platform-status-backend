@@ -12,7 +12,6 @@ describe('#networkRoutes', () => {
   const authHeader = `Basic ${Buffer.from('admin:test-password').toString('base64')}`
 
   beforeAll(async () => {
-    // Dynamic import required because vitest-mongodb updates MONGO_URI before tests run
     const { createServer } = await import('#/server.js')
     server = await createServer()
     await server.initialize()

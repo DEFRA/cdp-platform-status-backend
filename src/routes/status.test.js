@@ -4,7 +4,6 @@ describe('#statusRoutes', () => {
   let server
 
   beforeAll(async () => {
-    // Dynamic import required because vitest-mongodb updates MONGO_URI before tests run
     const { createServer } = await import('#/server.js')
     server = await createServer()
     await server.initialize()
