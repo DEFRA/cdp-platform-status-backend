@@ -5,7 +5,6 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     clearMocks: true,
-    fileParallelism: false,
     env: {
       ADMIN_PASSWORD: 'test-password',
       S3_BUCKET: 'test-bucket',
@@ -19,7 +18,7 @@ export default defineConfig({
       include: ['src/**/*.js'],
       exclude: [...configDefaults.exclude, 'coverage']
     },
-    globalSetup: ['.vite/global-setup.js'],
-    setupFiles: ['.vite/setup-files.js']
+    globalSetup: ['.vite/mongo-container.js'],
+    setupFiles: ['.vite/mongo-database.js', '.vite/setup-files.js']
   }
 })
